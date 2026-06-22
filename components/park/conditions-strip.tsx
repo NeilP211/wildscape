@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { SourceNote } from "./section";
 import { formatClock, dayName, isToday, relativeTime, formatDayLength } from "@/lib/format";
+import { stargazingScore } from "@/lib/stargazing";
 import { cn } from "@/lib/cn";
 import type { VisitVerdict } from "@/types/conditions";
 
@@ -166,6 +167,47 @@ export function ConditionsStrip({ parkCode }: { parkCode: string }) {
           </div>
           <SourceNote status={weather.status} fetchedAt={weather.fetchedAt} attribution={weather.attribution} note={weather.note} />
         </Tile>
+      ) : null}
+
+      {/* Tonight's stargazing */}
+      {sun && weather?.data.daily[0] ? (
+        (() => {
+          const sg = stargazingScore({
+            moonIllumination: sun.data.moonIllumination,
+            weatherCode: weather.data.daily[0].weatherCode,
+            usAqi: air?.data.usAqi ?? null,
+            alerts: alerts?.data.length ?? 0,
+          });
+          return (
+            <Tile>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-sm font-medium text-ink-soft">{sun.data.moonEmoji} Tonight&apos;s stargazing</p>
+                  <p className="mt-1 font-display text-2xl font-semibold text-ink">
+                    {sg.rating} <span className="text-base font-normal text-ink-faint">{sg.score}/100</span>
+                  </p>
+                  <p className="mt-1 text-xs text-ink-faint">
+                    {sg.factors.join(" · ") || `${Math.round(sun.data.moonIllumination * 100)}% moon`}
+                  </p>
+                </div>
+                <div className="h-16 w-16 shrink-0">
+                  <svg viewBox="0 0 36 36" className="h-full w-full">
+                    <path className="text-surface-2" d="M18 2a16 16 0 1 1 0 32 16 16 0 0 1 0-32" fill="none" stroke="currentColor" strokeWidth="3" />
+                    <path
+                      className="text-pine-500"
+                      d="M18 2a16 16 0 1 1 0 32 16 16 0 0 1 0-32"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeDasharray={`${sg.score}, 100`}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </Tile>
+          );
+        })()
       ) : null}
 
       {/* Alerts + hazards */}
