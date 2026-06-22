@@ -35,11 +35,21 @@ function toFeatureCollection(parks: Park[]): GeoJSON.FeatureCollection {
   };
 }
 
+export interface MapView {
+  lng: number;
+  lat: number;
+  zoom: number;
+}
+
 export interface ParkMapProps {
   parks: Park[];
   activeParkCode?: string | null;
   onSelectPark?: (parkCode: string) => void;
   onHoverPark?: (parkCode: string | null) => void;
+  onViewChange?: (view: MapView) => void;
+  initialView?: MapView | null;
+  /** Optional GeoJSON [lng,lat] line to draw (trip route). */
+  routeGeometry?: [number, number][] | null;
   className?: string;
   fitOnLoad?: boolean;
 }
@@ -49,6 +59,9 @@ export default function ParkMap({
   activeParkCode,
   onSelectPark,
   onHoverPark,
+  onViewChange,
+  initialView,
+  routeGeometry,
   className,
   fitOnLoad = true,
 }: ParkMapProps) {
@@ -56,8 +69,8 @@ export default function ParkMap({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const loadedRef = useRef(false);
   // Keep latest callbacks without re-initializing the map.
-  const cbRef = useRef({ onSelectPark, onHoverPark });
-  cbRef.current = { onSelectPark, onHoverPark };
+  const cbRef = useRef({ onSelectPark, onHoverPark, onViewChange });
+  cbRef.current = { onSelectPark, onHoverPark, onViewChange };
 
   // Init once.
   useEffect(() => {
@@ -65,8 +78,8 @@ export default function ParkMap({
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: OSM_STYLE,
-      center: [-98.5, 39.5],
-      zoom: 3,
+      center: initialView ? [initialView.lng, initialView.lat] : [-98.5, 39.5],
+      zoom: initialView ? initialView.zoom : 3,
       attributionControl: { compact: true },
     });
     mapRef.current = map;
@@ -80,6 +93,22 @@ export default function ParkMap({
         cluster: true,
         clusterMaxZoom: 9,
         clusterRadius: 48,
+      });
+
+      map.addSource("route", {
+        type: "geojson",
+        data: {
+          type: "Feature",
+          properties: {},
+          geometry: { type: "LineString", coordinates: routeGeometry ?? [] },
+        },
+      });
+      map.addLayer({
+        id: "route-line",
+        type: "line",
+        source: "route",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#c75d2c", "line-width": 4, "line-opacity": 0.85 },
       });
 
       map.addLayer({
@@ -133,7 +162,14 @@ export default function ParkMap({
 
       loadedRef.current = true;
 
-      if (fitOnLoad) {
+      if (cbRef.current.onViewChange) {
+        map.on("moveend", () => {
+          const c = map.getCenter();
+          cbRef.current.onViewChange?.({ lng: c.lng, lat: c.lat, zoom: map.getZoom() });
+        });
+      }
+
+      if (fitOnLoad && !initialView) {
         const pts = parks.filter((p) => p.lat != null && p.lng != null);
         if (pts.length > 1) {
           const bounds = new maplibregl.LngLatBounds();
@@ -198,6 +234,24 @@ export default function ParkMap({
     const src = map.getSource("parks") as maplibregl.GeoJSONSource | undefined;
     src?.setData(toFeatureCollection(parks));
   }, [parks]);
+
+  // Update the route line + fit to it.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !loadedRef.current) return;
+    const src = map.getSource("route") as maplibregl.GeoJSONSource | undefined;
+    if (!src) return;
+    src.setData({
+      type: "Feature",
+      properties: {},
+      geometry: { type: "LineString", coordinates: routeGeometry ?? [] },
+    });
+    if (routeGeometry && routeGeometry.length > 1) {
+      const bounds = new maplibregl.LngLatBounds();
+      routeGeometry.forEach((c) => bounds.extend(c as [number, number]));
+      map.fitBounds(bounds, { padding: 70, maxZoom: 9, duration: 600 });
+    }
+  }, [routeGeometry]);
 
   // Update the active highlight + fly to it.
   useEffect(() => {

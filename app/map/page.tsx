@@ -1,13 +1,18 @@
-import { UnderConstruction } from "@/components/under-construction";
+import { Suspense } from "react";
+import { getParks, catalogFacets } from "@/lib/catalog";
+import { MapExplorer } from "@/components/map/map-explorer";
 
-export const metadata = { title: "Interactive Map" };
+export const metadata = {
+  title: "Interactive Map",
+  description: "Every National Park Service unit on one clustered, filterable map.",
+};
 
 export default function MapPage() {
+  const parks = getParks();
+  const { unitTypes } = catalogFacets();
   return (
-    <UnderConstruction
-      emoji="🗺️"
-      title="Interactive Map"
-      subtitle="A full-screen, clustered map of all park units with live layers is on the way."
-    />
+    <Suspense fallback={<div className="h-[calc(100vh-4rem)] w-full bg-surface-2" />}>
+      <MapExplorer parks={parks} unitTypes={unitTypes} />
+    </Suspense>
   );
 }
