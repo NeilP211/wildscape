@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wildscape
 
-## Getting Started
+A beautiful, data-rich platform for discovering, understanding, and planning
+trips to all ~470 U.S. National Park Service units, not just the 63 headline
+"National Parks." Wildscape aggregates many free public APIs into one cohesive,
+fast, gorgeous experience with live weather, alerts, wildlife sightings, and
+more, updating as the world does.
 
-First, run the development server:
+> Graceful degradation is the prime directive: every external API can be down,
+> rate-limited, or missing a key, and the app stays up. A missing key disables
+> exactly one feature with a friendly note.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional: add an NPS key for the full catalog
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app runs with **zero configuration** thanks to a bundled seed catalog and
+the many keyless data sources. Add keys (below) to unlock more.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Load the full catalog
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# With your own free NPS key (recommended):
+NPS_API_KEY=xxxxx npm run ingest
 
-## Learn More
+# Or with the shared DEMO_KEY (rate-limited, fine for a one-off):
+npm run ingest
+```
 
-To learn more about Next.js, take a look at the following resources:
+This writes `data/catalog.json` with all ~474 NPS units. `npm run seed` rebuilds
+the small bundled iconic-units seed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` / `npm run start` | Production build / serve |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` | ESLint |
+| `npm run test` | Vitest unit tests |
+| `npm run test:e2e` | Playwright e2e tests |
+| `npm run ingest` | Fetch the full NPS catalog into `data/catalog.json` |
+| `npm run seed` | Rebuild the bundled seed catalog |
 
-## Deploy on Vercel
+## API keys
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Only `NPS_API_KEY` matters for core data, and even that has a seed fallback.
+Everything else is optional; a missing optional key hides exactly one feature.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Variable | Required? | Enables | Get it free at |
+| --- | --- | --- | --- |
+| `NPS_API_KEY` | Recommended | Full live park catalog + alerts/fees/etc. | nps.gov/subjects/developer/get-started.htm |
+| `MAPTILER_KEY` | Optional | Crisp vector map tiles (else OSM raster) | maptiler.com/cloud |
+| `FIRMS_MAP_KEY` | Optional | NASA active-wildfire layer | firms.modaps.eosdis.nasa.gov/api/map_key |
+| `EBIRD_API_KEY` | Optional | Recent bird sightings | ebird.org/api/keygen |
+| `RIDB_API_KEY` | Optional | Recreation.gov campgrounds + booking | ridb.recreation.gov |
+
+**Keyless sources** (no setup): Open-Meteo, api.weather.gov, USGS, GBIF,
+iNaturalist, OSRM, sunrise-sunset, Wikipedia/Wikimedia, Overpass.
+
+## Architecture
+
+```
+app/
+  api/*           Server-side aggregation + proxy layer (keys stay secret)
+  (routes)        atlas, park detail, map, trip, finder, passport, insights
+components/*       UI: cards, nav, map, park sections, charts, primitives
+lib/
+  sources/*       One normalized module per external API
+  cache/          SQLite (better-sqlite3) cache + degradation ladder
+  fetcher.ts      Resilient fetch (timeout, retry, User-Agent)
+  catalog.ts      Loads + filters the local catalog snapshot
+  geo / moon / weather-codes / aqi / scoring   Pure helpers
+data/catalog.json Normalized NPS unit catalog (generated)
+scripts/          ingest-catalog, build-seed
+types/            Shared types
+docs/             api-research.json (verified live API shapes)
+```
+
+- **Every external call is server-side.** Keys never reach the browser; the
+  client only learns which features are enabled via `/api/health`.
+- **Caching.** Each source does `real call -> SQLite cache (TTL) -> on failure a
+  labeled fallback` (stale cache, then synthetic/empty). TanStack Query layers
+  client-side caching, retries, and loading/error states on top.
+- **Catalog.** A normalized local snapshot keeps the app fast and resilient to
+  NPS slowness.
+
+## Data sources & attribution
+
+Wildscape is built entirely on public open data. Map data is
+&copy; OpenStreetMap contributors (ODbL). Wikipedia text is CC BY-SA; image and
+observation licenses are shown per item. Wildscape is not affiliated with the
+National Park Service.
+
+## License
+
+MIT (code). Data remains under each provider's terms.

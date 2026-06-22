@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Class-based dark mode (toggled by the theme provider on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Forest / pine greens (primary) */
+  --color-pine-50: #eef6f0;
+  --color-pine-100: #d4ebdd;
+  --color-pine-200: #abd6bd;
+  --color-pine-300: #7bbd97;
+  --color-pine-400: #4c9e71;
+  --color-pine-500: #2f8456;
+  --color-pine-600: #226845;
+  --color-pine-700: #1c5239;
+  --color-pine-800: #173f2d;
+  --color-pine-900: #112e21;
+  --color-pine-950: #081b13;
+
+  /* Warm sand / stone neutrals */
+  --color-sand-50: #faf6ee;
+  --color-sand-100: #f3e9d6;
+  --color-sand-200: #e7d3ad;
+  --color-sand-300: #d8ba7e;
+  --color-sand-400: #caa157;
+  --color-sand-500: #b9893f;
+  --color-sand-600: #9e6f33;
+  --color-sand-700: #7e552b;
+  --color-sand-800: #5f4023;
+  --color-sand-900: #3f2c19;
+
+  /* Canyon amber / orange (accent) */
+  --color-canyon-300: #f0a878;
+  --color-canyon-400: #e3814b;
+  --color-canyon-500: #c75d2c;
+  --color-canyon-600: #a8481f;
+  --color-canyon-700: #85391a;
+
+  /* Typography */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-stack), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-display: clamp(2.75rem, 6vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Radii + shadows */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --shadow-soft: 0 1px 2px rgb(20 30 25 / 0.04), 0 8px 24px rgb(20 30 25 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(20 30 25 / 0.06), 0 18px 40px rgb(20 30 25 / 0.14);
 }
 
+/* Semantic tokens that switch with the theme. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border-c);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface-2: #f4eee1;
+  --border-c: #e7ddca;
+  --ink: #23211d;
+  --ink-soft: #5b554b;
+  --ink-faint: #8b8475;
+  --primary: #226845;
+  --primary-ink: #ffffff;
+  --accent: #c75d2c;
+  --accent-ink: #ffffff;
+  --ring: #2f8456;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e1411;
+  --surface: #151e19;
+  --surface-2: #1c2822;
+  --border-c: #2a3b30;
+  --ink: #ece7db;
+  --ink-soft: #b4ae9f;
+  --ink-faint: #7e8a80;
+  --primary: #57a877;
+  --primary-ink: #08130d;
+  --accent: #e8975a;
+  --accent-ink: #1a1206;
+  --ring: #57a877;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-c);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* Calm, themed scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-c) transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  .card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-c);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-soft);
+  }
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface-2);
+    border-radius: 0.5rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--ink) 7%, transparent),
+      transparent
+    );
+    animation: wildscape-shimmer 1.6s infinite;
+  }
+  @keyframes wildscape-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  /* Scroll reveal (paired with IntersectionObserver adding .is-visible) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
