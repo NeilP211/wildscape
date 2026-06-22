@@ -1,13 +1,12 @@
-import { UnderConstruction } from "@/components/under-construction";
+import { getParks } from "@/lib/catalog";
+import { PassportDashboard } from "@/components/passport/passport-dashboard";
 
-export const metadata = { title: "Parks Passport" };
+export const metadata = {
+  title: "Parks Passport",
+  description: "Track your visited parks and wishlist, earn badges, and watch your personal map fill in.",
+};
 
 export default function PassportPage() {
-  return (
-    <UnderConstruction
-      emoji="📔"
-      title="Parks Passport"
-      subtitle="Track your visits and wishlist, earn badges, and watch your personal map fill in."
-    />
-  );
+  const parks = getParks();
+  return <PassportDashboard parks={parks} />;
 }

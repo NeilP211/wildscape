@@ -1,13 +1,13 @@
-import { UnderConstruction } from "@/components/under-construction";
+import { getParks, catalogFacets } from "@/lib/catalog";
+import { FinderView } from "@/components/finder/finder-view";
 
-export const metadata = { title: "Smart Finder" };
+export const metadata = {
+  title: "Smart Finder",
+  description: "A transparent, rule-based engine that ranks parks for your trip with an explainable score.",
+};
 
 export default function FinderPage() {
-  return (
-    <UnderConstruction
-      emoji="✨"
-      title="Smart Finder"
-      subtitle="A transparent, rule-based engine that ranks parks for your trip is being assembled."
-    />
-  );
+  const parks = getParks();
+  const { activities, regions } = catalogFacets();
+  return <FinderView parks={parks} activities={activities} regions={regions} />;
 }

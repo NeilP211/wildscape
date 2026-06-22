@@ -1,13 +1,12 @@
-import { UnderConstruction } from "@/components/under-construction";
+import { getParks } from "@/lib/catalog";
+import { InsightsView } from "@/components/insights/insights-view";
 
-export const metadata = { title: "Insights" };
+export const metadata = {
+  title: "Insights",
+  description: "Interactive visualizations of park visitation, regions, unit types, and fees from real data.",
+};
 
 export default function InsightsPage() {
-  return (
-    <UnderConstruction
-      emoji="📊"
-      title="Insights"
-      subtitle="Interactive visualizations of visitation, fees, and biodiversity are being charted."
-    />
-  );
+  const parks = getParks();
+  return <InsightsView parks={parks} />;
 }
