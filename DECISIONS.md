@@ -65,13 +65,13 @@ reasoning behind each. Newest sections appended as the build progresses.
 - **NPS quirks handled**: envelope `total`/`limit`/`start` are strings; `images`
   is an array (no scalar imageUrl); `states` is a comma string; `latLong` is a
   formatted string while `latitude`/`longitude` are separate strings.
-- **Catalog seed.** The shared NPS DEMO_KEY (~10 req/hr) was exhausted by the
-  research pass, so the initial commit ships a hand-authored seed of 32 real,
-  iconic units (accurate codes, designations, states, coordinates; concise
-  factual descriptions; no images). The full 474-unit catalog is produced by
-  `npm run ingest` once a key (or a reset DEMO_KEY) is available. We did NOT
-  auto-register an NPS account against the user's email (an outward,
-  account-creating action).
+- **Catalog seed.** The shared NPS DEMO_KEY stayed rate-saturated during the
+  build, so the shipped catalog is a research-sourced seed of all 63 National
+  Parks plus 6 other iconic units (67 total; accurate codes, designations,
+  states, coordinates; concise factual descriptions; no photos). The full
+  474-unit catalog with photos is produced by `npm run ingest` once any NPS key
+  is available. We did NOT auto-register an NPS account against the user's email
+  (an outward, account-creating action).
 
 ## Design
 
@@ -80,3 +80,32 @@ reasoning behind each. Newest sections appended as the build progresses.
 - Fraunces (serif display) + Inter (sans body) + JetBrains Mono, via next/font.
 - Soft-shadowed cards, image hover-zoom, sticky translucent nav, shimmer
   skeletons, scroll-reveal honoring `prefers-reduced-motion`, a11y skip link.
+
+## Module build notes
+
+- **Images.** Hero and card images (NPS/known hosts) use the Next image
+  optimizer; gallery/wildlife images (Wikimedia, iNaturalist, GBIF) are served
+  `unoptimized` because Wikimedia rejects the optimizer's server-side
+  User-Agent (returns 400). `<SmartImage>` falls back to a gradient on any error.
+- **Map.** MapLibre with keyless OSM raster tiles plus the keyless MapLibre
+  demotiles glyph endpoint so cluster-count labels render without a key. A
+  server-proxied MapTiler vector style is on the backlog.
+- **Finder scoring.** Deterministic weighted blend of distance, activity match,
+  seasonal fit, region, and crowd. Crowd comes from real NPS visitation; drive
+  times are refined for the ~45 nearest candidates via OSRM, with a haversine
+  estimate fallback. Every result exposes its component breakdown.
+- **Trip planner / passport** persist to localStorage via `useSyncExternalStore`
+  stores (multiple trips; visited/wishlist with ratings/notes/dates). Gap
+  suggestions use an ellipse heuristic (detour distance) and prefer National
+  Parks, fully deterministic.
+- **Real data sourcing.** Visitation figures and the 63-National-Park seed
+  (codes, states, coordinates, descriptions) were produced by research
+  subagents from Wikipedia/NPS and bundled, so the app is rich out of the box.
+- **Catalog.** The shared NPS DEMO_KEY stayed rate-saturated during the build,
+  so the shipped catalog is the bundled 63-NP-plus-key-units seed (67 units, all
+  with coordinates, 62 with visitation). `npm run ingest` with any NPS key
+  swaps in the full ~474-unit catalog with photos.
+- **Lint.** Next 16's `react-hooks/set-state-in-effect` and `react-hooks/refs`
+  rules were satisfied by refactoring (callback ref updated in an effect, menu
+  closed on click rather than in an effect) or scoped disables on legitimate
+  derived-state resets.
