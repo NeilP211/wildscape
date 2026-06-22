@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SmartImage } from "./ui/smart-image";
 import { Badge } from "./ui/badge";
 import { cn } from "@/lib/cn";
+import { stateName } from "@/lib/us-states";
 import type { Park } from "@/types/park";
 
 export function ParkCard({
@@ -54,7 +55,9 @@ export function ParkCard({
         <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug text-ink">
           {park.fullName}
         </h3>
-        <p className="mt-1 text-sm text-ink-faint">{park.states.join(", ")}</p>
+        <p className="mt-1 text-sm text-ink-faint">
+          {park.states.length === 1 ? stateName(park.states[0]) : park.states.join(", ")}
+        </p>
         {park.description ? (
           <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{park.description}</p>
         ) : null}

@@ -18,6 +18,7 @@ export function SmartImage({
   sizes,
   className,
   priority,
+  unoptimized,
 }: {
   src?: string | null;
   alt: string;
@@ -27,6 +28,7 @@ export function SmartImage({
   sizes?: string;
   className?: string;
   priority?: boolean;
+  unoptimized?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -63,6 +65,7 @@ export function SmartImage({
       height={fill ? undefined : height}
       sizes={sizes}
       priority={priority}
+      unoptimized={unoptimized}
       className={className}
       onError={() => setFailed(true)}
     />

@@ -1,0 +1,53 @@
+import type { Park } from "@/types/park";
+
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Region-based seasonal suitability curves (0..100). A pragmatic climate proxy
+// used for "best time to visit" until per-park climate normals are wired in.
+const REGION_CURVES: Record<string, number[]> = {
+  Pacific: [70, 70, 78, 85, 90, 92, 95, 95, 92, 85, 75, 68],
+  "Pacific Northwest": [40, 45, 55, 68, 80, 90, 96, 96, 88, 70, 50, 40],
+  West: [60, 62, 75, 88, 92, 80, 70, 72, 85, 90, 72, 58],
+  Alaska: [20, 22, 30, 45, 70, 90, 96, 92, 75, 45, 25, 18],
+  Southwest: [62, 68, 85, 92, 88, 72, 65, 68, 82, 92, 80, 62],
+  "Mountain West": [35, 38, 48, 62, 78, 92, 98, 96, 86, 68, 45, 35],
+  "Great Plains": [38, 42, 58, 74, 86, 88, 82, 82, 86, 78, 56, 40],
+  Midwest: [32, 36, 50, 68, 82, 90, 90, 88, 84, 72, 50, 36],
+  Northeast: [30, 32, 46, 64, 80, 88, 90, 88, 86, 78, 52, 36],
+  "Mid-Atlantic": [40, 44, 58, 74, 86, 88, 84, 84, 86, 82, 62, 46],
+  Southeast: [60, 64, 76, 86, 88, 82, 78, 78, 80, 86, 76, 64],
+  Territories: [88, 88, 90, 90, 88, 84, 82, 78, 76, 80, 86, 90],
+  Other: [50, 52, 62, 74, 82, 84, 84, 84, 82, 76, 60, 50],
+};
+
+export interface MonthSuitability {
+  month: string;
+  score: number;
+  current: boolean;
+}
+
+export function bestTime(park: Park): {
+  months: MonthSuitability[];
+  recommendation: string;
+  peakMonths: string[];
+} {
+  const curve = REGION_CURVES[park.region] ?? REGION_CURVES.Other;
+  const now = new Date().getMonth();
+  const months = curve.map((score, i) => ({ month: MONTHS[i], score, current: i === now }));
+
+  // Find the best contiguous-ish window: top scoring months.
+  const ranked = months
+    .map((m, i) => ({ i, score: m.score }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.i)
+    .sort((a, b) => a - b);
+
+  const peakMonths = ranked.map((i) => MONTHS[i]);
+  const recommendation =
+    peakMonths.length >= 2
+      ? `Conditions are typically best around ${MONTHS[ranked[0]]} through ${MONTHS[ranked[ranked.length - 1]]}.`
+      : `Conditions are typically best in ${peakMonths[0]}.`;
+
+  return { months, recommendation, peakMonths };
+}

@@ -1,0 +1,48 @@
+/** Small formatting helpers for client display. */
+
+export function formatClock(iso: string | null | undefined): string {
+  if (!iso) return "--";
+  // Handles both "2026-06-22T05:45" (naive local) and full ISO with offset.
+  const m = /T(\d{2}):(\d{2})/.exec(iso);
+  if (!m) return "--";
+  let h = parseInt(m[1], 10);
+  const min = m[2];
+  const ampm = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return `${h}:${min} ${ampm}`;
+}
+
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+export function dayName(dateStr: string): string {
+  const d = new Date(`${dateStr}T12:00:00`);
+  return DAYS[d.getDay()] ?? "";
+}
+
+export function isToday(dateStr: string): boolean {
+  return dateStr === new Date().toISOString().slice(0, 10);
+}
+
+export function relativeTime(epochMs: number): string {
+  const diff = Date.now() - epochMs;
+  const mins = Math.round(diff / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.round(hrs / 24);
+  return `${days}d ago`;
+}
+
+export function relativeFromIso(iso: string): string {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return "";
+  return relativeTime(t);
+}
+
+export function formatDayLength(seconds: number | null): string {
+  if (!seconds) return "--";
+  const h = Math.floor(seconds / 3600);
+  const m = Math.round((seconds % 3600) / 60);
+  return `${h}h ${m}m`;
+}
