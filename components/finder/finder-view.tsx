@@ -106,6 +106,7 @@ export function FinderView({
   // Refine drive times for nearest candidates via OSRM when an origin is set.
   useEffect(() => {
     if (!origin) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDriveMinutes(null);
       return;
     }

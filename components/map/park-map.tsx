@@ -70,7 +70,9 @@ export default function ParkMap({
   const loadedRef = useRef(false);
   // Keep latest callbacks without re-initializing the map.
   const cbRef = useRef({ onSelectPark, onHoverPark, onViewChange });
-  cbRef.current = { onSelectPark, onHoverPark, onViewChange };
+  useEffect(() => {
+    cbRef.current = { onSelectPark, onHoverPark, onViewChange };
+  });
 
   // Init once.
   useEffect(() => {

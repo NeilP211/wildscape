@@ -1,6 +1,6 @@
 import { resilientFetch } from "@/lib/fetcher";
 import { cached, type Cached } from "@/lib/cache";
-import { haversineDriveEstimate, haversineKm, type LatLng } from "@/lib/geo";
+import { haversineDriveEstimate, type LatLng } from "@/lib/geo";
 
 export interface RouteLeg {
   distanceKm: number;

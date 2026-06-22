@@ -7,7 +7,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -16,7 +15,6 @@ import {
   YAxis,
 } from "recharts";
 import { usePassport } from "@/lib/passport";
-import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { stateName, stateNames } from "@/lib/us-states";
 import { haversineKm, formatDistanceKm } from "@/lib/geo";

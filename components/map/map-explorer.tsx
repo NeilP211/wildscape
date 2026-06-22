@@ -51,6 +51,7 @@ export function MapExplorer({ parks, unitTypes }: { parks: Park[]; unitTypes: st
   // Compute drive times via OSRM when near-me + a drive limit is active.
   useEffect(() => {
     if (!useNearMe || maxHours === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDriveTimes(null);
       return;
     }

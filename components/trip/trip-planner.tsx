@@ -103,6 +103,8 @@ export function TripPlanner({ parks }: { parks: Park[] }) {
   const coordsKey = stopParks.map((p) => `${p.lat},${p.lng}`).join(";");
   useEffect(() => {
     if (stopParks.length < 2) {
+      // Reset the derived route when there are too few stops to route.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setRoute(null);
       return;
     }
