@@ -44,19 +44,22 @@ Tracks remaining work toward the Definition of Done, then ongoing quality.
 
 ## Stretch backlog (pull from here when DoD is met)
 
-- Trail elevation profiles
-- Offline map tiles for a saved trip
-- Per-park "tonight's stargazing score" (moon + cloud + light-pollution + alerts)
-- Alert subscriptions
-- Multi-language
-- Trip photo links
-- Generated "ranger recommendations" guide per park from real data
-- Accessibility/wheelchair-route info
-- Seasonal wildlife calendars
-- Comparison matrix view
-- OG share-cards for parks and trips
-- Keyboard command palette
-- Theming presets
-- More e2e coverage
-- Performance budget in CI
-- Caching analytics page
+- [x] Per-park "tonight's stargazing score" (moon + cloud + air quality; light pollution not modeled)
+- [x] OG share-cards for parks (dynamic ImageResponse)
+- [x] Keyboard command palette (Cmd/Ctrl+K)
+- [x] Comparison view (2-3 parks side by side from the Finder)
+- [ ] Trail elevation profiles
+- [ ] Offline map tiles for a saved trip
+- [ ] Light-pollution dataset for the stargazing score
+- [ ] Alert subscriptions
+- [ ] Multi-language
+- [ ] Trip photo links
+- [ ] Generated "ranger recommendations" guide per park from real data
+- [ ] Accessibility/wheelchair-route info
+- [ ] Seasonal wildlife calendars
+- [ ] OG share-cards for trips
+- [ ] Theming presets
+- [ ] More e2e coverage
+- [ ] Performance budget in CI
+- [ ] Caching analytics page
+- [ ] Server-proxied MapTiler vector style (keep key server-side)
