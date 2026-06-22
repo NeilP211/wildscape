@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { SwRegister } from "@/components/sw-register";
 
 const display = Fraunces({
   variable: "--font-fraunces",
@@ -72,6 +73,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>
+          <SwRegister />
           <SiteNav />
           <main id="main" className="flex-1">
             {children}

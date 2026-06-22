@@ -10,8 +10,11 @@ export const metadata = {
 export default function TripPage() {
   const parks = getParks();
   return (
-    <Suspense fallback={<div className="container-page py-16 text-ink-soft">Loading planner...</div>}>
-      <TripPlanner parks={parks} />
-    </Suspense>
+    <>
+      <h1 className="sr-only">Trip Planner</h1>
+      <Suspense fallback={<div className="container-page py-16 text-ink-soft">Loading planner...</div>}>
+        <TripPlanner parks={parks} />
+      </Suspense>
+    </>
   );
 }

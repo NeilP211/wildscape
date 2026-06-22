@@ -11,8 +11,11 @@ export default function MapPage() {
   const parks = getParks();
   const { unitTypes } = catalogFacets();
   return (
-    <Suspense fallback={<div className="h-[calc(100vh-4rem)] w-full bg-surface-2" />}>
-      <MapExplorer parks={parks} unitTypes={unitTypes} />
-    </Suspense>
+    <>
+      <h1 className="sr-only">Interactive map of all national park units</h1>
+      <Suspense fallback={<div className="h-[calc(100vh-4rem)] w-full bg-surface-2" />}>
+        <MapExplorer parks={parks} unitTypes={unitTypes} />
+      </Suspense>
+    </>
   );
 }
