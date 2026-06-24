@@ -6,11 +6,11 @@ import { Mountains } from "@/components/mountains";
 import { buttonClasses } from "@/components/ui/button";
 
 const MODULES = [
-  { href: "/parks", emoji: "🧭", title: "Park Atlas", body: "Search and filter every wild unit, synced between a card grid and a clustered map." },
-  { href: "/map", emoji: "🗺️", title: "Interactive Map", body: "Every unit clustered, with live fire, air-quality, and drive-time layers." },
-  { href: "/finder", emoji: "✨", title: "Smart Finder", body: "A transparent, rule-based engine ranks parks for your trip. No black boxes." },
-  { href: "/trip", emoji: "🚗", title: "Trip Planner", body: "Build a multi-park route with real driving times and date-aware forecasts." },
-  { href: "/insights", emoji: "📊", title: "Insights", body: "Visitation trends, fees, and best-time-to-visit, all interactive." },
+  { href: "/parks", title: "Park Atlas", body: "Search and filter every wild unit, synced between a card grid and a clustered map." },
+  { href: "/map", title: "Interactive Map", body: "Every unit clustered, with live fire, air-quality, and drive-time layers." },
+  { href: "/finder", title: "Smart Finder", body: "A transparent, rule-based engine ranks parks for your trip. No black boxes." },
+  { href: "/trip", title: "Trip Planner", body: "Build a multi-park route with real driving times and date-aware forecasts." },
+  { href: "/insights", title: "Insights", body: "Visitation trends, fees, and best-time-to-visit, all interactive." },
 ];
 
 const LIVE_DATA = [
@@ -40,14 +40,9 @@ export default function HomePage() {
             <p className="eyebrow text-sm text-gold-300">
               Est. Wildscape &middot; {meta.count} wild units
             </p>
-            <h1 className="font-poster mt-5 max-w-4xl text-[clamp(3rem,9vw,7.5rem)] uppercase text-sand-50">
-              Explore every<br />wild place
+            <h1 className="font-poster mt-5 max-w-4xl text-[clamp(2.75rem,8vw,7rem)] uppercase text-sand-50">
+              Explore U.S.A&apos;s<br />National Parks
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-sand-100/90">
-              The National Park Service&apos;s wild side, woven together with live
-              weather, alerts, wildlife, and trails. Find it, understand it, plan
-              the trip.
-            </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link href="/parks" className={buttonClasses("secondary", "lg")}>
                 Explore the Atlas
@@ -91,8 +86,7 @@ export default function HomePage() {
                 href={m.href}
                 className="poster poster-hover flex h-full flex-col rounded-sm bg-surface p-6"
               >
-                <span className="text-3xl">{m.emoji}</span>
-                <h3 className="font-display mt-4 text-xl font-bold uppercase tracking-wide text-ink">{m.title}</h3>
+                <h3 className="font-display text-xl font-bold uppercase tracking-wide text-ink">{m.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-ink-soft">{m.body}</p>
                 <span className="eyebrow mt-4 text-[11px] text-accent">Open &rarr;</span>
               </Link>
@@ -106,7 +100,7 @@ export default function HomePage() {
         <section className="container-page py-10">
           <Reveal>
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-poster text-4xl uppercase text-ink md:text-6xl">The icons</h2>
+              <h2 className="font-poster text-4xl uppercase text-ink md:text-6xl">Must visit</h2>
               <Link href="/parks" className="eyebrow shrink-0 text-xs text-accent hover:underline">
                 View all &rarr;
               </Link>

@@ -69,10 +69,6 @@ export function AtlasView({ parks, facets }: { parks: Park[]; facets: Facets }) 
     <div className="container-page py-8">
       <header className="mb-6">
         <h1 className="font-display text-4xl font-semibold text-ink">Park Atlas</h1>
-        <p className="mt-2 text-ink-soft">
-          Every National Park Service unit, searchable and mapped. {results.length} match
-          {results.length === 1 ? "" : "es"}.
-        </p>
       </header>
 
       {/* Controls */}
