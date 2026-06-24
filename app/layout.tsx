@@ -7,6 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SwRegister } from "@/components/sw-register";
 import { CommandPalette } from "@/components/command-palette";
+import { AmbientScene } from "@/components/ambient-scene";
 
 const poster = Anton({
   weight: "400",
@@ -80,6 +81,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <AmbientScene />
         <Providers>
           <SwRegister />
           <CommandPalette />
