@@ -128,13 +128,8 @@ export default function HomePage() {
         <div className="grain relative overflow-hidden border-2 border-ink bg-pine-700 p-8 md:p-12">
           <Reveal>
             <h2 className="font-poster relative text-4xl uppercase text-sand-50 md:text-5xl">
-              Real data, live
+              Live data
             </h2>
-            <p className="relative mt-3 max-w-2xl text-sand-100/85">
-              Every park page synthesizes live feeds into one &ldquo;good to
-              visit?&rdquo; read. When a source is down, Wildscape degrades
-              gracefully and says so. It never goes dark.
-            </p>
           </Reveal>
           <div className="relative mt-8 grid gap-px border-2 border-sand-50/20 bg-sand-50/20 sm:grid-cols-2 lg:grid-cols-4">
             {LIVE_DATA.map((d, i) => (
