@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SmartImage } from "@/components/ui/smart-image";
 import { Badge } from "@/components/ui/badge";
-import { PassportButton } from "@/components/passport/passport-button";
 import { buttonClasses } from "@/components/ui/button";
 import { stateNames } from "@/lib/us-states";
 import type { Park } from "@/types/park";
@@ -34,8 +33,7 @@ export function ParkHero({ park }: { park: Park }) {
             <p className="mt-3 max-w-2xl text-base text-white/85 line-clamp-3">{park.description}</p>
           ) : null}
           <div className="mt-5 flex flex-wrap gap-3">
-            <PassportButton parkCode={park.parkCode} parkName={park.fullName} />
-            <Link href={`/trip?add=${park.parkCode}`} className={buttonClasses("secondary", "md", "bg-white/15 text-white backdrop-blur hover:bg-white/25")}>
+            <Link href={`/trip?add=${park.parkCode}`} className={buttonClasses("secondary", "md")}>
               Add to trip
             </Link>
             {park.url ? (
@@ -43,7 +41,7 @@ export function ParkHero({ park }: { park: Park }) {
                 href={park.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={buttonClasses("ghost", "md", "text-white hover:bg-white/15")}
+                className={buttonClasses("outline", "md")}
               >
                 Official NPS site &rarr;
               </a>

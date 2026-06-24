@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Oswald, Archivo, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -8,12 +8,18 @@ import { SiteFooter } from "@/components/site-footer";
 import { SwRegister } from "@/components/sw-register";
 import { CommandPalette } from "@/components/command-palette";
 
-const display = Bricolage_Grotesque({
+const poster = Anton({
+  weight: "400",
+  variable: "--font-poster-family",
+  subsets: ["latin"],
+  display: "swap",
+});
+const display = Oswald({
   variable: "--font-display-family",
   subsets: ["latin"],
   display: "swap",
 });
-const sans = Inter({
+const sans = Archivo({
   variable: "--font-sans-family",
   subsets: ["latin"],
   display: "swap",
@@ -62,7 +68,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
+      className={`${poster.variable} ${display.variable} ${sans.variable} ${mono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <Script id="theme-init" strategy="beforeInteractive">

@@ -28,11 +28,11 @@ export function ParkCard({
       onFocus={() => onHover?.(park.parkCode)}
       onBlur={() => onHover?.(null)}
       className={cn(
-        "group block overflow-hidden rounded-2xl border bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:-translate-y-1",
-        active ? "border-accent ring-2 ring-accent/40" : "border-border",
+        "poster poster-hover group block overflow-hidden rounded-sm bg-surface",
+        active ? "ring-2 ring-accent ring-offset-2 ring-offset-bg" : "",
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[3/2] overflow-hidden border-b-2 border-ink">
         <SmartImage
           src={park.images[0]?.url}
           alt={park.images[0]?.altText || park.fullName}
@@ -41,34 +41,25 @@ export function ParkCard({
           priority={priority}
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          <Badge tone="primary">{park.unitType}</Badge>
-          {park.isFeeFree ? <Badge tone="good">Fee-free</Badge> : null}
+        <div className="absolute left-0 top-0 flex flex-wrap gap-px">
+          <Badge tone="primary" className="rounded-none">{park.unitType}</Badge>
+          {park.isFeeFree ? <Badge tone="warn" className="rounded-none">Fee-free</Badge> : null}
         </div>
         {distanceLabel ? (
-          <span className="absolute bottom-3 right-3 rounded-full bg-bg/85 px-2.5 py-1 text-xs font-medium text-ink backdrop-blur">
+          <span className="absolute bottom-0 right-0 bg-ink px-2 py-0.5 font-display text-[11px] font-semibold uppercase tracking-wide text-bg">
             {distanceLabel}
           </span>
         ) : null}
       </div>
-      <div className="p-4">
-        <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug text-ink">
+      <div className="p-3.5">
+        <h3 className="line-clamp-2 font-display text-lg font-bold leading-tight text-ink">
           {park.fullName}
         </h3>
-        <p className="mt-1 text-sm text-ink-faint">
-          {park.states.length === 1 ? stateName(park.states[0]) : park.states.join(", ")}
+        <p className="eyebrow mt-1 text-[10px] text-ink-faint">
+          {park.states.length === 1 ? stateName(park.states[0]) : park.states.join(" · ")}
         </p>
         {park.description ? (
           <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{park.description}</p>
-        ) : null}
-        {park.activities.length > 0 ? (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {park.activities.slice(0, 3).map((a) => (
-              <Badge key={a} tone="neutral">
-                {a}
-              </Badge>
-            ))}
-          </div>
         ) : null}
       </div>
     </Link>

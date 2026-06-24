@@ -2,14 +2,15 @@ import Link from "next/link";
 import { getParks, loadCatalog } from "@/lib/catalog";
 import { ParkCard } from "@/components/park-card";
 import { Reveal } from "@/components/reveal";
+import { Mountains } from "@/components/mountains";
 import { buttonClasses } from "@/components/ui/button";
 
 const MODULES = [
-  { href: "/parks", emoji: "🧭", title: "Park Atlas", body: "Search and filter every NPS unit, synced between a card grid and a clustered map." },
-  { href: "/map", emoji: "🗺️", title: "Interactive Map", body: "All units clustered, with live fire, air-quality, and drive-time layers." },
+  { href: "/parks", emoji: "🧭", title: "Park Atlas", body: "Search and filter every wild unit, synced between a card grid and a clustered map." },
+  { href: "/map", emoji: "🗺️", title: "Interactive Map", body: "Every unit clustered, with live fire, air-quality, and drive-time layers." },
   { href: "/finder", emoji: "✨", title: "Smart Finder", body: "A transparent, rule-based engine ranks parks for your trip. No black boxes." },
   { href: "/trip", emoji: "🚗", title: "Trip Planner", body: "Build a multi-park route with real driving times and date-aware forecasts." },
-  { href: "/insights", emoji: "📊", title: "Insights", body: "Visitation trends, fees, biodiversity, and best-time-to-visit, all interactive." },
+  { href: "/insights", emoji: "📊", title: "Insights", body: "Visitation trends, fees, and best-time-to-visit, all interactive." },
 ];
 
 const LIVE_DATA = [
@@ -32,82 +33,68 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-pine-900 via-pine-800 to-pine-950" />
-        <div
-          className="absolute inset-0 -z-10 opacity-[0.18]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 30%, rgba(231,211,173,0.4) 0, transparent 40%), radial-gradient(circle at 80% 70%, rgba(199,93,44,0.35) 0, transparent 45%)",
-          }}
-        />
-        <div className="container-page relative py-24 md:py-32">
+      <section className="grain relative overflow-hidden bg-pine-700">
+        <Mountains className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full" />
+        <div className="container-page relative pb-44 pt-20 md:pb-56 md:pt-28">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-canyon-300">
-              {meta.count} national park units, one place
+            <p className="eyebrow text-sm text-gold-300">
+              Est. Wildscape &middot; {meta.count} wild units
             </p>
-            <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.75rem,6vw,5rem)] font-semibold leading-[1.02] tracking-tight text-sand-50">
-              Every wild place, woven into one living map.
+            <h1 className="font-poster mt-5 max-w-4xl text-[clamp(3rem,9vw,7.5rem)] uppercase text-sand-50">
+              Explore every<br />wild place
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-sand-100/80">
-              Wildscape brings together the National Park Service catalog with
-              live weather, alerts, wildlife sightings, and trails, so you can
-              find, understand, and plan your next trip with confidence.
+            <p className="mt-6 max-w-xl text-lg text-sand-100/90">
+              The National Park Service&apos;s wild side, woven together with live
+              weather, alerts, wildlife, and trails. Find it, understand it, plan
+              the trip.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/parks" className={buttonClasses("primary", "lg", "bg-canyon-500 text-white hover:bg-canyon-600")}>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link href="/parks" className={buttonClasses("secondary", "lg")}>
                 Explore the Atlas
               </Link>
-              <Link href="/finder" className={buttonClasses("outline", "lg", "border-sand-100/30 text-sand-50 hover:bg-white/10")}>
+              <Link href="/finder" className={buttonClasses("outline", "lg")}>
                 Find my park
               </Link>
             </div>
           </Reveal>
+        </div>
+      </section>
 
-          <Reveal delay={120}>
-            <dl className="mt-16 grid max-w-2xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
-              <div>
-                <dt className="text-sm text-sand-100/70">Park units</dt>
-                <dd className="font-display text-3xl font-semibold text-sand-50">{meta.count}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-sand-100/70">States & territories</dt>
-                <dd className="font-display text-3xl font-semibold text-sand-50">{stateCount}</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-sand-100/70">Live data feeds</dt>
-                <dd className="font-display text-3xl font-semibold text-sand-50">10+</dd>
-              </div>
-            </dl>
-          </Reveal>
+      {/* Stat band */}
+      <section className="border-y-2 border-ink bg-gold">
+        <div className="container-page grid grid-cols-3 divide-x-2 divide-ink/30">
+          {[
+            { n: meta.count, l: "Wild units" },
+            { n: stateCount, l: "States & territories" },
+            { n: "10+", l: "Live data feeds" },
+          ].map((s) => (
+            <div key={s.l} className="px-4 py-7 text-center">
+              <p className="font-poster text-4xl text-ink md:text-6xl">{s.n}</p>
+              <p className="eyebrow mt-1 text-[10px] text-ink/70 md:text-xs">{s.l}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Modules */}
       <section className="container-page py-20">
         <Reveal>
-          <h2 className="font-display text-3xl font-semibold text-ink md:text-4xl">
-            Built for the whole journey
+          <h2 className="font-poster text-4xl uppercase text-ink md:text-6xl">
+            Built for the<br />whole journey
           </h2>
-          <p className="mt-3 max-w-2xl text-ink-soft">
-            Seven connected tools, from first spark of inspiration to the drive home.
-          </p>
+          <div className="mt-3 h-1 w-24 bg-accent" />
         </Reveal>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m, i) => (
             <Reveal key={m.href} delay={i * 60}>
               <Link
                 href={m.href}
-                className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift"
+                className="poster poster-hover flex h-full flex-col rounded-sm bg-surface p-6"
               >
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-surface-2 text-2xl">
-                  {m.emoji}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-semibold text-ink">{m.title}</h3>
+                <span className="text-3xl">{m.emoji}</span>
+                <h3 className="font-display mt-4 text-xl font-bold uppercase tracking-wide text-ink">{m.title}</h3>
                 <p className="mt-2 flex-1 text-sm text-ink-soft">{m.body}</p>
-                <span className="mt-4 text-sm font-medium text-primary group-hover:underline">
-                  Open {m.title} &rarr;
-                </span>
+                <span className="eyebrow mt-4 text-[11px] text-accent">Open &rarr;</span>
               </Link>
             </Reveal>
           ))}
@@ -116,18 +103,17 @@ export default function HomePage() {
 
       {/* Featured parks */}
       {featured.length > 0 ? (
-        <section className="container-page py-12">
+        <section className="container-page py-10">
           <Reveal>
             <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-3xl font-semibold text-ink md:text-4xl">
-                Start with the icons
-              </h2>
-              <Link href="/parks" className="shrink-0 text-sm font-medium text-primary hover:underline">
-                View all units &rarr;
+              <h2 className="font-poster text-4xl uppercase text-ink md:text-6xl">The icons</h2>
+              <Link href="/parks" className="eyebrow shrink-0 text-xs text-accent hover:underline">
+                View all &rarr;
               </Link>
             </div>
+            <div className="mt-3 h-1 w-24 bg-accent" />
           </Reveal>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((p, i) => (
               <Reveal key={p.parkCode} delay={i * 40}>
                 <ParkCard park={p} priority={i < 4} />
@@ -139,23 +125,23 @@ export default function HomePage() {
 
       {/* Live data */}
       <section className="container-page py-20">
-        <div className="rounded-3xl border border-border bg-surface p-8 md:p-12">
+        <div className="grain relative overflow-hidden border-2 border-ink bg-pine-700 p-8 md:p-12">
           <Reveal>
-            <h2 className="font-display text-3xl font-semibold text-ink md:text-4xl">
-              Real data, updating as the world does
+            <h2 className="font-poster relative text-4xl uppercase text-sand-50 md:text-5xl">
+              Real data, live
             </h2>
-            <p className="mt-3 max-w-2xl text-ink-soft">
-              Every park page synthesizes live feeds into a single &ldquo;good to
+            <p className="relative mt-3 max-w-2xl text-sand-100/85">
+              Every park page synthesizes live feeds into one &ldquo;good to
               visit?&rdquo; read. When a source is down, Wildscape degrades
-              gracefully and tells you so, it never goes dark.
+              gracefully and says so. It never goes dark.
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative mt-8 grid gap-px border-2 border-sand-50/20 bg-sand-50/20 sm:grid-cols-2 lg:grid-cols-4">
             {LIVE_DATA.map((d, i) => (
-              <Reveal key={d.label} delay={i * 40}>
-                <div className="rounded-xl border border-border bg-bg p-4">
-                  <p className="text-sm font-medium text-ink">{d.label}</p>
-                  <p className="mt-1 text-xs text-ink-faint">{d.source}</p>
+              <Reveal key={d.label} delay={i * 30}>
+                <div className="h-full bg-pine-700 p-4">
+                  <p className="text-sm font-semibold text-sand-50">{d.label}</p>
+                  <p className="eyebrow mt-1 text-[10px] text-gold-300">{d.source}</p>
                 </div>
               </Reveal>
             ))}
