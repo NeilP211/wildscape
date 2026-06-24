@@ -31,6 +31,7 @@ export function SiteFooter() {
             <li><Link href="/finder" className="hover:text-ink">Smart Finder</Link></li>
             <li><Link href="/trip" className="hover:text-ink">Trip Planner</Link></li>
             <li><Link href="/insights" className="hover:text-ink">Insights</Link></li>
+            <li><Link href="/finder" className="hover:text-ink">Smart Finder</Link></li>
           </ul>
         </div>
 

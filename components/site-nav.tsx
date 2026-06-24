@@ -13,7 +13,6 @@ const LINKS = [
   { href: "/finder", label: "Finder" },
   { href: "/trip", label: "Trip Planner" },
   { href: "/insights", label: "Insights" },
-  { href: "/passport", label: "Passport" },
 ];
 
 export function SiteNav() {

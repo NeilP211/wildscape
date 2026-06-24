@@ -25,7 +25,7 @@ export function buttonClasses(
   className?: string,
 ): string {
   return cn(
-    "inline-flex items-center justify-center rounded-full font-medium transition-[opacity,background-color,transform] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2",
+    "inline-flex items-center justify-center rounded-md font-medium tracking-tight transition-[opacity,background-color,transform] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2",
     VARIANTS[variant],
     SIZES[size],
     className,

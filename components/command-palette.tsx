@@ -14,7 +14,6 @@ const PAGES = [
   { label: "Smart Finder", href: "/finder", hint: "Ranked picks" },
   { label: "Trip Planner", href: "/trip", hint: "Build a route" },
   { label: "Insights", href: "/insights", hint: "Data & charts" },
-  { label: "Parks Passport", href: "/passport", hint: "Your visits" },
 ];
 
 interface Item {

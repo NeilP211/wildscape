@@ -44,7 +44,7 @@ export function MultiSelect({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className={cn(
-          "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
+          "inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors",
           selected.length
             ? "border-primary bg-pine-50 text-pine-800 dark:bg-pine-900 dark:text-pine-100"
             : "border-border bg-surface text-ink-soft hover:text-ink",

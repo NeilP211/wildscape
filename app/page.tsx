@@ -9,7 +9,6 @@ const MODULES = [
   { href: "/map", emoji: "🗺️", title: "Interactive Map", body: "All units clustered, with live fire, air-quality, and drive-time layers." },
   { href: "/finder", emoji: "✨", title: "Smart Finder", body: "A transparent, rule-based engine ranks parks for your trip. No black boxes." },
   { href: "/trip", emoji: "🚗", title: "Trip Planner", body: "Build a multi-park route with real driving times and date-aware forecasts." },
-  { href: "/passport", emoji: "📔", title: "Parks Passport", body: "Track visits and wishlists, earn badges, and watch your personal map fill in." },
   { href: "/insights", emoji: "📊", title: "Insights", body: "Visitation trends, fees, biodiversity, and best-time-to-visit, all interactive." },
 ];
 

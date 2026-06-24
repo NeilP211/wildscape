@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteNav } from "@/components/site-nav";
@@ -7,13 +8,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { SwRegister } from "@/components/sw-register";
 import { CommandPalette } from "@/components/command-palette";
 
-const display = Fraunces({
-  variable: "--font-fraunces",
+const display = Bricolage_Grotesque({
+  variable: "--font-display-family",
   subsets: ["latin"],
   display: "swap",
 });
 const sans = Inter({
-  variable: "--font-inter",
+  variable: "--font-sans-family",
   subsets: ["latin"],
   display: "swap",
 });
@@ -26,18 +27,18 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://wildscape.example"),
   title: {
-    default: "Wildscape - Explore every U.S. National Park unit",
+    default: "Wildscape - Explore America's wild places",
     template: "%s - Wildscape",
   },
   description:
-    "Discover, understand, and plan trips to all of America's national park units, with live weather, alerts, wildlife sightings, and real open data woven together.",
+    "Discover, understand, and plan trips to America's national parks, monuments, seashores, and preserves, with live weather, alerts, wildlife, and trails woven together.",
   applicationName: "Wildscape",
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     title: "Wildscape",
     description:
-      "Explore all ~470 U.S. National Park Service units with live conditions and real data.",
+      "Explore America's national parks, monuments, seashores, and preserves with live conditions and real data.",
     siteName: "Wildscape",
   },
   icons: { icon: "/favicon.ico" },
@@ -45,8 +46,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1411" },
+    { media: "(prefers-color-scheme: light)", color: "#f4efe3" },
+    { media: "(prefers-color-scheme: dark)", color: "#121611" },
   ],
 };
 
@@ -63,13 +64,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
-      </head>
       <body className="flex min-h-full flex-col">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {noFlashScript}
+        </Script>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-ink"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-ink"
         >
           Skip to content
         </a>
