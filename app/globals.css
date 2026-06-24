@@ -29,18 +29,25 @@
   --color-sand-800: #574421;
   --color-sand-900: #3a2e1a;
 
-  /* Burnt orange (accent) */
-  --color-canyon-300: #eaa06a;
-  --color-canyon-400: #df7d3f;
-  --color-canyon-500: #cf5b27;
-  --color-canyon-600: #b3471c;
-  --color-canyon-700: #8f3817;
+  /* Warm wood brown (accent) */
+  --color-canyon-300: #c89b73;
+  --color-canyon-400: #a9764a;
+  --color-canyon-500: #8a5a34;
+  --color-canyon-600: #6e4727;
+  --color-canyon-700: #56371f;
 
   /* Mustard / gold (secondary poster accent) */
   --color-gold-300: #f0cf78;
   --color-gold-400: #e0a52e;
   --color-gold-500: #c98f1e;
   --color-gold-600: #a5741a;
+
+  /* Lake / river blue (water) */
+  --color-water-300: #92c2d9;
+  --color-water-400: #5a9cc0;
+  --color-water-500: #3a7ca5;
+  --color-water-600: #2c6285;
+  --color-water-700: #234d68;
 
   /* Typography: poster display + condensed headings + grotesque body */
   --font-poster: var(--font-poster-family), Impact, ui-sans-serif, sans-serif;
@@ -69,6 +76,7 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-gold: var(--gold);
+  --color-water: var(--water);
   --color-ring: var(--ring);
 }
 
@@ -82,9 +90,10 @@
   --ink-faint: #79775f;
   --primary: #15605d;
   --primary-ink: #f8f0d8;
-  --accent: #cf5b27;
+  --accent: #8a5a34;
   --accent-ink: #f8f0d8;
   --gold: #c98f1e;
+  --water: #3a7ca5;
   --ring: #15605d;
   --poster-edge: #1b2a26;
   color-scheme: light;
@@ -100,9 +109,10 @@
   --ink-faint: #8a9183;
   --primary: #4fb0a3;
   --primary-ink: #0c1a17;
-  --accent: #e8804a;
+  --accent: #c0905c;
   --accent-ink: #0c1a17;
   --gold: #e0a52e;
+  --water: #6aa8c8;
   --ring: #4fb0a3;
   --poster-edge: #f2e9cf;
   color-scheme: dark;

@@ -34,8 +34,8 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="grain relative overflow-hidden bg-pine-700">
-        <Mountains className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] w-full" />
-        <div className="container-page relative pb-44 pt-20 md:pb-56 md:pt-28">
+        <Mountains className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] w-full" />
+        <div className="container-page relative pb-52 pt-20 md:pb-64 md:pt-28">
           <Reveal>
             <p className="eyebrow text-sm text-gold-300">
               Est. Wildscape &middot; {meta.count} wild units
