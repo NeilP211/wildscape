@@ -1,14 +1,37 @@
 # Wildscape
 
+### Live: [wildscape-phi.vercel.app](https://wildscape-phi.vercel.app)
+
 A beautiful, data-rich platform for discovering, understanding, and planning
-trips to all ~470 U.S. National Park Service units, not just the 63 headline
-"National Parks." Wildscape aggregates many free public APIs into one cohesive,
-fast, gorgeous experience with live weather, alerts, wildlife sightings, and
-more, updating as the world does.
+trips to America's national parks, monuments, seashores, and preserves.
+Wildscape aggregates many free public APIs into one cohesive, fast experience
+with live weather, alerts, wildlife sightings, trails, and more, updating as the
+world does. Styled as a vintage WPA national-park poster.
+
+![Wildscape home](docs/screenshots/home.png)
 
 > Graceful degradation is the prime directive: every external API can be down,
 > rate-limited, or missing a key, and the app stays up. A missing key disables
 > exactly one feature with a friendly note.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/atlas.png" alt="Park Atlas: searchable grid synced with a clustered map" /></td>
+    <td width="50%"><img src="docs/screenshots/park-detail.png" alt="Park detail with the live good-to-visit conditions strip" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/finder.png" alt="Smart Finder with transparent rule-based ranking" /></td>
+    <td width="50%"><img src="docs/screenshots/map.png" alt="Full-screen clustered interactive map" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/insights.png" alt="Insights: visitation and data visualizations" /></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+<sub>Atlas &middot; Park detail &middot; Smart Finder &middot; Interactive Map &middot; Insights</sub>
 
 ## Quick start
 
