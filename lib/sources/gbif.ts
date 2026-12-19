@@ -33,14 +33,17 @@ interface FacetResp {
   facets?: { field: string; counts: { name: string; count: number }[] }[];
 }
 
+// GBIF backbone kingdom keys (see api.gbif.org/v1/species/{key}).
 const KINGDOM_BY_KEY: Record<string, string> = {
+  "0": "incertae sedis",
   "1": "Animals",
   "2": "Archaea",
   "3": "Bacteria",
   "4": "Chromista",
-  "5": "Plants",
-  "6": "Fungi",
+  "5": "Fungi",
+  "6": "Plants",
   "7": "Protozoa",
+  "8": "Viruses",
 };
 
 const CLASS_GROUP: Record<string, string> = {
