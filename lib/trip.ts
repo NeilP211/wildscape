@@ -73,6 +73,24 @@ function ensureActive(s: TripState): TripState {
   return s;
 }
 
+/** Rebuild a trip from an untrusted share-link payload, keeping only
+ *  well-formed fields so a bad link cannot break the saved planner. */
+export function parseSharedTrip(raw: unknown): Pick<Trip, "name" | "stops"> | null {
+  const { name, stops } = (raw ?? {}) as { name?: unknown; stops?: unknown };
+  if (!Array.isArray(stops)) return null;
+  const clean: TripStop[] = [];
+  for (const s of stops) {
+    const { parkCode, date, days } = (s ?? {}) as Record<string, unknown>;
+    if (typeof parkCode !== "string" || clean.some((c) => c.parkCode === parkCode)) continue;
+    clean.push({
+      parkCode,
+      date: typeof date === "string" ? date : undefined,
+      days: typeof days === "number" ? days : undefined,
+    });
+  }
+  return { name: typeof name === "string" && name ? name : "Shared trip", stops: clean };
+}
+
 export const tripActions = {
   createTrip(name = "New trip") {
     const trip: Trip = { id: newId(), name, stops: [], createdAt: Date.now() };

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { usePlanner } from "@/lib/trip";
+import { usePlanner, parseSharedTrip } from "@/lib/trip";
 import { useToast } from "@/components/ui/toast";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -77,9 +77,9 @@ export function TripPlanner({ parks }: { parks: Park[] }) {
     const shared = params.get("t");
     if (shared) {
       try {
-        const trip = JSON.parse(decodeURIComponent(escape(atob(shared))));
-        if (trip && Array.isArray(trip.stops)) {
-          planner.importTrip({ id: "", name: trip.name || "Shared trip", stops: trip.stops, createdAt: 0 });
+        const trip = parseSharedTrip(JSON.parse(decodeURIComponent(escape(atob(shared)))));
+        if (trip) {
+          planner.importTrip({ id: "", name: trip.name, stops: trip.stops, createdAt: 0 });
           toast({ title: "Shared trip imported", tone: "success" });
         }
       } catch {
