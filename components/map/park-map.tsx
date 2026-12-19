@@ -73,6 +73,11 @@ export default function ParkMap({
   useEffect(() => {
     cbRef.current = { onSelectPark, onHoverPark, onViewChange };
   });
+  // Latest data too: "load" fires later, after updates the effects below skipped.
+  const dataRef = useRef({ parks, routeGeometry, activeParkCode });
+  useEffect(() => {
+    dataRef.current = { parks, routeGeometry, activeParkCode };
+  });
 
   // Init once.
   useEffect(() => {
@@ -89,6 +94,7 @@ export default function ParkMap({
     map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "top-right");
 
     map.on("load", () => {
+      const { parks, routeGeometry, activeParkCode } = dataRef.current;
       map.addSource("parks", {
         type: "geojson",
         data: toFeatureCollection(parks),
