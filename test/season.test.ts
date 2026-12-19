@@ -21,6 +21,20 @@ describe("bestTime", () => {
     expect(peakMonths.some((m) => ["Jun", "Jul", "Aug"].includes(m))).toBe(true);
   });
 
+  it("does not name a window that spans off-peak months", () => {
+    // Southwest peaks in spring and October; its hot summer months score lowest.
+    expect(bestTime(makePark({ parkCode: "x", fullName: "X", region: "Southwest" })).recommendation).toBe(
+      "Conditions are typically best around Mar through May and Oct.",
+    );
+    // Peaks that wrap the new year stay together instead of covering the whole year.
+    expect(bestTime(makePark({ parkCode: "x", fullName: "X", region: "Territories" })).recommendation).toBe(
+      "Conditions are typically best around Dec through Jan and Mar through Apr.",
+    );
+    expect(bestTime(makePark({ parkCode: "x", fullName: "X", region: "Mountain West" })).recommendation).toBe(
+      "Conditions are typically best around Jun through Sep.",
+    );
+  });
+
   it("flags exactly one month as the current month", () => {
     const { months } = bestTime(makePark({ parkCode: "x", fullName: "X" }));
     expect(months.filter((m) => m.current)).toHaveLength(1);

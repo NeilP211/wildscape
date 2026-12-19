@@ -20,6 +20,8 @@ const REGION_CURVES: Record<string, number[]> = {
   Other: [50, 52, 62, 74, 82, 84, 84, 84, 82, 76, 60, 50],
 };
 
+const LIST = new Intl.ListFormat("en");
+
 export interface MonthSuitability {
   month: string;
   score: number;
@@ -44,10 +46,22 @@ export function bestTime(park: Park): {
     .sort((a, b) => a - b);
 
   const peakMonths = ranked.map((i) => MONTHS[i]);
-  const recommendation =
-    peakMonths.length >= 2
-      ? `Conditions are typically best around ${MONTHS[ranked[0]]} through ${MONTHS[ranked[ranked.length - 1]]}.`
-      : `Conditions are typically best in ${peakMonths[0]}.`;
+
+  // Group peak months into runs of consecutive months (Dec wraps to Jan) so
+  // the text never names a window that includes off-peak months.
+  const runs: number[][] = [];
+  for (const i of ranked) {
+    const last = runs[runs.length - 1];
+    if (last && i === last[last.length - 1] + 1) last.push(i);
+    else runs.push([i]);
+  }
+  if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1].includes(11)) {
+    runs[0] = [...runs.pop()!, ...runs[0]];
+  }
+  const spans = runs.map((r) =>
+    r.length > 1 ? `${MONTHS[r[0]]} through ${MONTHS[r[r.length - 1]]}` : MONTHS[r[0]],
+  );
+  const recommendation = `Conditions are typically best around ${LIST.format(spans)}.`;
 
   return { months, recommendation, peakMonths };
 }
