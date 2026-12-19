@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { MultiSelect } from "@/components/ui/multi-select";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +21,14 @@ const BARS: { key: keyof RankedPark["breakdown"]; label: string }[] = [
   { key: "region", label: "Scenery" },
   { key: "crowd", label: "Crowds" },
 ];
+
+const subscribeNever = () => () => {};
+
+/** The visitor's current month, or null while hydrating: this page is
+ *  prerendered at build time, so the server cannot know the visitor's month. */
+function useCurrentMonth(): number | null {
+  return useSyncExternalStore(subscribeNever, () => new Date().getMonth(), () => null);
+}
 
 function ResultCard({
   r,
@@ -94,7 +102,9 @@ export function FinderView({
   const geo = useGeolocation();
   const [maxDriveHours, setMaxDriveHours] = useState(0);
   const [acts, setActs] = useState<string[]>([]);
-  const [month, setMonth] = useState(() => new Date().getMonth());
+  const currentMonth = useCurrentMonth();
+  const [pickedMonth, setMonth] = useState<number | null>(null);
+  const month = pickedMonth ?? currentMonth ?? 0;
   const [regs, setRegs] = useState<string[]>([]);
   const [crowd, setCrowd] = useState<CrowdTolerance>("balanced");
   const [feeFree, setFeeFree] = useState(false);
