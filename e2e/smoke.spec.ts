@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("home renders and links to the Atlas", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("wild place");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("National Parks");
   await page.getByRole("link", { name: "Explore the Atlas" }).first().click();
   await expect(page).toHaveURL(/\/parks/);
   await expect(page.getByRole("heading", { name: "Park Atlas" })).toBeVisible();
