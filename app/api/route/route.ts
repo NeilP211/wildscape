@@ -22,5 +22,6 @@ export async function POST(req: NextRequest) {
   if (clean.length < 2) return badRequest("Not enough valid coordinates");
 
   const route = await getRoute(clean);
-  return NextResponse.json(route);
+  // Clients read the bare result (estimated flag included), not the cache wrapper.
+  return NextResponse.json(route.data);
 }

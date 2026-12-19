@@ -22,5 +22,6 @@ export async function POST(req: NextRequest) {
   if (clean.length < 2) return badRequest("Not enough valid coordinates");
 
   const matrix = await getMatrix(clean);
-  return NextResponse.json(matrix);
+  // Clients read the bare result (estimated flag included), not the cache wrapper.
+  return NextResponse.json(matrix.data);
 }
