@@ -28,11 +28,20 @@ describe("bestTime", () => {
     );
     // Peaks that wrap the new year stay together instead of covering the whole year.
     expect(bestTime(makePark({ parkCode: "x", fullName: "X", region: "Territories" })).recommendation).toBe(
-      "Conditions are typically best around Dec through Jan and Mar through Apr.",
+      "Conditions are typically best around Dec through Apr.",
     );
     expect(bestTime(makePark({ parkCode: "x", fullName: "X", region: "Mountain West" })).recommendation).toBe(
       "Conditions are typically best around Jun through Sep.",
     );
+  });
+
+  it("does not split a window at a month that ties a peak month", () => {
+    // August scores the same as July here, so the window stays May through Sep.
+    for (const region of ["Great Plains", "Mid-Atlantic"]) {
+      expect(bestTime(makePark({ parkCode: "x", fullName: "X", region })).recommendation).toBe(
+        "Conditions are typically best around May through Sep.",
+      );
+    }
   });
 
   it("flags exactly one month as the current month", () => {

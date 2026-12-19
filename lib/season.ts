@@ -47,15 +47,22 @@ export function bestTime(park: Park): {
 
   const peakMonths = ranked.map((i) => MONTHS[i]);
 
-  // Group peak months into runs of consecutive months (Dec wraps to Jan) so
-  // the text never names a window that includes off-peak months.
+  // Group peak months into runs (Dec wraps to Jan) so the text never names a
+  // window that includes off-peak months. Months in between that score at
+  // least as well as the weakest peak month (ties) do not split a run.
+  const floor = Math.min(...ranked.map((i) => curve[i]));
+  const joins = (from: number, to: number) => {
+    for (let m = (from + 1) % 12; m !== to; m = (m + 1) % 12) if (curve[m] < floor) return false;
+    return true;
+  };
   const runs: number[][] = [];
   for (const i of ranked) {
     const last = runs[runs.length - 1];
-    if (last && i === last[last.length - 1] + 1) last.push(i);
+    if (last && joins(last[last.length - 1], i)) last.push(i);
     else runs.push([i]);
   }
-  if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1].includes(11)) {
+  const lastRun = runs[runs.length - 1];
+  if (runs.length > 1 && joins(lastRun[lastRun.length - 1], runs[0][0])) {
     runs[0] = [...runs.pop()!, ...runs[0]];
   }
   const spans = runs.map((r) =>
