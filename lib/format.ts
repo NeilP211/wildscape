@@ -1,9 +1,22 @@
 /** Small formatting helpers for client display. */
 
-export function formatClock(iso: string | null | undefined): string {
+export function formatClock(iso: string | null | undefined, timeZone?: string): string {
   if (!iso) return "--";
-  // Handles both "2026-06-22T05:45" (naive local) and full ISO with offset.
-  const m = /T(\d{2}):(\d{2})/.exec(iso);
+  // Naive local times ("2026-06-22T05:45") are shown as-is. Full ISO timestamps
+  // with an offset (sunrise-sunset.org answers in UTC) are first converted to
+  // the given time zone, so a 14:41Z sunrise reads 7:41 AM in Utah.
+  let local = iso;
+  if (/(Z|[+-]\d{2}:?\d{2})$/.test(iso) && !Number.isNaN(Date.parse(iso))) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: timeZone || undefined,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(Date.parse(iso));
+    const part = (type: string) => parts.find((p) => p.type === type)?.value;
+    local = `T${part("hour")}:${part("minute")}`;
+  }
+  const m = /T(\d{2}):(\d{2})/.exec(local);
   if (!m) return "--";
   let h = parseInt(m[1], 10);
   const min = m[2];

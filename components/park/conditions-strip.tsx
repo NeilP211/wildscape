@@ -126,7 +126,7 @@ export function ConditionsStrip({ parkCode }: { parkCode: string }) {
           {sun ? (
             <div className="flex items-center justify-between border-t border-border pt-2 text-sm">
               <span className="text-ink-soft">
-                ☀ {formatClock(sun.data.sunrise)} · {formatClock(sun.data.sunset)}
+                ☀ {formatClock(sun.data.sunrise, weather?.data.timezone)} · {formatClock(sun.data.sunset, weather?.data.timezone)}
               </span>
               <span className="text-ink-soft" title={`${Math.round(sun.data.moonIllumination * 100)}% illuminated`}>
                 {sun.data.moonEmoji} {sun.data.moonName}
