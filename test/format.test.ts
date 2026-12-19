@@ -1,5 +1,19 @@
-import { describe, it, expect } from "vitest";
-import { formatClock } from "@/lib/format";
+import { describe, it, expect, afterEach, vi } from "vitest";
+import { formatClock, isToday } from "@/lib/format";
+
+describe("isToday", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("uses the park's calendar day, not the UTC one", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    // 01:30 UTC on Dec 20 is still the evening of Dec 19 in Utah.
+    vi.setSystemTime(new Date("2026-12-20T01:30:00Z"));
+    expect(isToday("2026-12-19", "America/Denver")).toBe(true);
+    expect(isToday("2026-12-20", "America/Denver")).toBe(false);
+  });
+});
 
 describe("formatClock", () => {
   it("converts offset timestamps into the park's time zone", () => {

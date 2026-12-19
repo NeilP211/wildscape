@@ -151,10 +151,10 @@ export function ConditionsStrip({ parkCode }: { parkCode: string }) {
                   key={d.date}
                   className={cn(
                     "rounded-xl p-2 text-center",
-                    isToday(d.date) ? "bg-surface-2" : "",
+                    isToday(d.date, weather.data.timezone) ? "bg-surface-2" : "",
                   )}
                 >
-                  <p className="text-xs font-medium text-ink-soft">{isToday(d.date) ? "Today" : dayName(d.date)}</p>
+                  <p className="text-xs font-medium text-ink-soft">{isToday(d.date, weather.data.timezone) ? "Today" : dayName(d.date)}</p>
                   <p className="my-1 text-2xl" aria-label={dw.label}>{dw.emoji}</p>
                   <p className="text-sm font-semibold text-ink">{d.highF}°</p>
                   <p className="text-xs text-ink-faint">{d.lowF}°</p>

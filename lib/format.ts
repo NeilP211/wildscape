@@ -32,8 +32,17 @@ export function dayName(dateStr: string): string {
   return DAYS[d.getDay()] ?? "";
 }
 
-export function isToday(dateStr: string): boolean {
-  return dateStr === new Date().toISOString().slice(0, 10);
+/** True when dateStr (YYYY-MM-DD) is today in the given time zone. Forecast
+ *  days are park-local, so compare against the park's calendar, not UTC. */
+export function isToday(dateStr: string, timeZone?: string): boolean {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timeZone || undefined,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((p) => p.type === type)?.value;
+  return dateStr === `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 export function relativeTime(epochMs: number): string {
