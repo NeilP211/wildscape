@@ -41,7 +41,7 @@ cp .env.example .env.local   # optional: add an NPS key for the full catalog
 npm run dev                  # http://localhost:3000
 ```
 
-The app runs with **zero configuration** thanks to a bundled seed catalog and
+The app runs with **zero configuration** thanks to the bundled park catalog and
 the many keyless data sources. Add keys (below) to unlock more.
 
 ### Load the full catalog
@@ -54,8 +54,13 @@ NPS_API_KEY=xxxxx npm run ingest
 npm run ingest
 ```
 
-This writes `data/catalog.json` with all ~474 NPS units. `npm run seed` rebuilds
-the small bundled iconic-units seed.
+This writes `data/catalog.json` with all ~474 NPS units. The repo already ships
+that full catalog (474 units, each with a photo), so you only need this to refresh it.
+
+`npm run seed` is an offline fallback only: it builds `data/catalog.json` from
+`data/seed-parks.json` (67 iconic units, no photos) and **overwrites the full
+catalog**. Run `npm run ingest` (or `git checkout data/catalog.json`) to get the
+full catalog back.
 
 ## Scripts
 
@@ -68,7 +73,7 @@ the small bundled iconic-units seed.
 | `npm run test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright e2e tests |
 | `npm run ingest` | Fetch the full NPS catalog into `data/catalog.json` |
-| `npm run seed` | Rebuild the bundled seed catalog |
+| `npm run seed` | Overwrite `data/catalog.json` with the 67-unit, photo-free offline seed |
 
 ## API keys
 
