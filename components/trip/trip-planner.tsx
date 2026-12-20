@@ -106,6 +106,7 @@ export function TripPlanner({ parks }: { parks: Park[] }) {
       // Reset the derived route when there are too few stops to route.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRoute(null);
+      setRouteLoading(false);
       return;
     }
     let cancelled = false;
