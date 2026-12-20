@@ -30,8 +30,8 @@ export function StaySection({ park }: { park: Park }) {
           </div>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {park.entranceFees.map((f) => (
-              <div key={f.title} className="rounded-xl border border-border bg-surface p-4">
+            {park.entranceFees.map((f, i) => (
+              <div key={`${i}-${f.title}`} className="rounded-xl border border-border bg-surface p-4">
                 <p className="font-display text-2xl font-semibold text-ink">${parseFloat(f.cost).toFixed(0)}</p>
                 <p className="text-sm font-medium text-ink">{f.title}</p>
                 {f.description ? <p className="mt-1 line-clamp-3 text-xs text-ink-soft">{f.description}</p> : null}
